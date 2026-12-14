@@ -1,10 +1,12 @@
 //! Compare the worker transport with the TypeScript SDK's recorded loopback traffic.
 //! The test never connects to a non-loopback provider.
+mod common;
 use anyhow::{Context, Result, ensure};
 use axum::body::{Body, to_bytes};
 use base64::{Engine, engine::general_purpose::STANDARD};
+use common::FIXTURE_GENESIS;
 use hurricash_server::{
-    DEVNET, MAINNET, SYSTEM,
+    MAINNET, SYSTEM,
     transport::{Rpc, retry_after, unknown_signature, unsupported},
 };
 use hyper::{Request, Response, body::Incoming, server::conn::http1, service::service_fn};
@@ -62,7 +64,7 @@ impl Peer {
 
     fn rpc(&self, count: usize, primary: bool) -> Result<Rpc> {
         let endpoints = (0..count).map(|i| format!("{}{i}", self.url)).collect();
-        Rpc::new(DEVNET, endpoints, primary)
+        Rpc::new(FIXTURE_GENESIS, endpoints, primary)
     }
 }
 
@@ -131,7 +133,7 @@ fn recording() -> Result<Vec<Value>> {
     let message_v1 = STANDARD.decode(v1)?;
     assert_eq!(message_v1.len(), 4096);
     let dict = json!({
-        "$genesis":DEVNET,"$other":MAINNET,"$account":fixtures["payer"],
+        "$genesis":FIXTURE_GENESIS,"$other":MAINNET,"$account":fixtures["payer"],
         "$legacy":legacy,"$v1":v1,"$b58":bs58::encode(&message).into_string(),
         "$sig":bs58::encode(&message[1..65]).into_string(),
         "$v1sig":bs58::encode(&message_v1[message_v1.len()-64..]).into_string()
@@ -258,7 +260,7 @@ async fn read_sharing_preserves_independent_cancellation_and_releases_abandoned_
     let calls = count.clone();
     let peer = Peer::start(move |_, call| {
         if call["method"] == "getGenesisHash" {
-            return Ok(json!({"result":DEVNET}));
+            return Ok(json!({"result":FIXTURE_GENESIS}));
         }
         let n = calls.fetch_add(1, SeqCst) + 1;
         first.notify_one();
@@ -303,7 +305,7 @@ async fn read_sharing_preserves_independent_cancellation_and_releases_abandoned_
 
 #[tokio::test]
 async fn single_loopback_peer_works_with_public_or_custom_genesis_and_exact_u64() -> Result<()> {
-    for genesis in [DEVNET, MAINNET, SYSTEM] {
+    for genesis in [MAINNET, SYSTEM] {
         let peer = Peer::start(move |_, call| {
             Ok(match call["method"].as_str() {
                 Some("getGenesisHash") => json!({"result":genesis}),
@@ -336,7 +338,7 @@ async fn rate_limits_cross_client_boundaries_but_do_not_block_backups() -> Resul
     let calls = visits.clone();
     let peer = Peer::start(move |index, call| {
         if call["method"] == "getGenesisHash" {
-            return Ok(json!({"result":DEVNET}));
+            return Ok(json!({"result":FIXTURE_GENESIS}));
         }
         if index == 0 && calls.fetch_add(1, SeqCst) == 0 {
             return Ok(json!({"http":429,"retry":"1"}));
@@ -364,7 +366,7 @@ async fn validates_reply_size_for_content_length_and_chunked_responses() -> Resu
     for chunked in [false, true] {
         let peer = Peer::start(move |_, call| {
             if call["method"] == "getGenesisHash" {
-                return Ok(json!({"result":DEVNET}));
+                return Ok(json!({"result":FIXTURE_GENESIS}));
             }
             Ok(json!({"size":call["params"][0],"chunked":chunked}))
         })
@@ -386,7 +388,7 @@ async fn redirects_do_not_forward_requests_or_reveal_credentials() -> Result<()>
     let peer = Peer::start(move |index, call| {
         observed.fetch_add(1, SeqCst);
         if call["method"] == "getGenesisHash" {
-            return Ok(json!({"result":DEVNET}));
+            return Ok(json!({"result":FIXTURE_GENESIS}));
         }
         Ok(match index {
             0 => json!({"http":307,"location":"/1?api-key=synthetic"}),
@@ -395,7 +397,7 @@ async fn redirects_do_not_forward_requests_or_reveal_credentials() -> Result<()>
     })
     .await?;
     let rpc = Rpc::new(
-        DEVNET,
+        FIXTURE_GENESIS,
         vec![format!("{}0?api-key=synthetic", peer.url)],
         false,
     )?;
@@ -436,7 +438,7 @@ async fn invalid_encoding_or_unknown_method_is_rejected_before_dispatch() -> Res
     let observed = attempts.clone();
     let peer = Peer::start(move |_, _| {
         observed.fetch_add(1, SeqCst);
-        Ok(json!({"result":DEVNET}))
+        Ok(json!({"result":FIXTURE_GENESIS}))
     })
     .await?;
     let rpc = peer.rpc(1, false)?;
@@ -478,7 +480,7 @@ async fn malformed_or_stale_receipts_never_trigger_another_broadcast() -> Result
                 .map_err(|_| anyhow::anyhow!("Trace lock"))?
                 .push(json!([index, call["method"], call["params"]]));
             Ok(match call["method"].as_str() {
-                Some("getGenesisHash") => json!({"result":DEVNET}),
+                Some("getGenesisHash") => json!({"result":FIXTURE_GENESIS}),
                 Some("getSlot") => json!({"result":55}),
                 Some("sendTransaction") => json!({"drop":true}),
                 Some("getSignatureStatuses") => json!({"result":status}),

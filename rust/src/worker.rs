@@ -4,8 +4,8 @@ mod health;
 mod legacy;
 
 use crate::{
-    DEVNET, MAINNET, chain::Core, classic::Classic, http, journal, key, sponsor::Sponsor,
-    transport::Rpc, wire::Signer,
+    MAINNET, chain::Core, classic::Classic, http, journal, key, sponsor::Sponsor, transport::Rpc,
+    wire::Signer,
 };
 use anyhow::{Context, Result, ensure};
 use axum::{
@@ -85,6 +85,7 @@ pub struct Service {
 impl Service {
     pub async fn load() -> Result<Self> {
         let genesis = required("HC_GENESIS")?;
+        ensure!(genesis == MAINNET, "The service requires Solana Mainnet.");
         let record = required("HC_RELAYER_RECORD")?;
         key(&genesis)?;
         key(&record)?;
@@ -99,12 +100,6 @@ impl Service {
             "HC_PUBLIC_ENDPOINT must be an HTTPS URL."
         );
         let rpc = Rpc::from_env(&genesis)?;
-        let fixture = flag("HC_QUALIFY_WITHDRAWALS")
-            && rpc.is_local()
-            && !matches!(
-                genesis.as_str(),
-                MAINNET | DEVNET | "4uhcVJyU9pJkvQyS88uRDiswHXSCkY3zQawwpjk2NsNY"
-            );
         let core = Core {
             rpc,
             signer: Signer::load(Path::new(&required("HC_WORKER_KEYPAIR")?))?,
@@ -118,29 +113,18 @@ impl Service {
         let classic_dir = optional("HC_CLASSIC_STATE_DIR").map(PathBuf::from);
         let sponsor_dir = optional("HC_SPONSOR_STATE_DIR").map(PathBuf::from);
         let prepared_dir = optional("HC_PREPARED_STATE_DIR").map(PathBuf::from);
-        if genesis == MAINNET {
-            ensure!(
-                flag("HC_CLASSIC_MAINNET")
-                    && release.is_some()
-                    && classic_dir.is_some()
-                    && sponsor_dir.is_none()
-                    && prepared_dir.is_none()
-                    && core.subsidy == 0
-                    && core.rpc.is_https()
-                    && optional("HC_PUBLIC_DEVNET_SETTLEMENT").is_none()
-                    && optional("HC_QUALIFY_WITHDRAWALS").is_none(),
-                "Configure a dedicated Classic mainnet worker and release."
-            );
-        }
-        if core.on_demand {
-            ensure!(
-                release.is_some()
-                    && sponsor_dir.is_none()
-                    && prepared_dir.is_none()
-                    && (genesis == MAINNET || fixture || genesis == DEVNET),
-                "On-demand operation requires a dedicated Classic worker."
-            );
-        }
+        ensure!(
+            flag("HC_CLASSIC_MAINNET")
+                && release.is_some()
+                && classic_dir.is_some()
+                && sponsor_dir.is_none()
+                && prepared_dir.is_none()
+                && core.subsidy == 0
+                && core.rpc.is_https()
+                && core.on_demand
+                && optional("HC_QUALIFY_WITHDRAWALS").is_none(),
+            "Configure a dedicated Classic Mainnet worker and release."
+        );
         let pending_dir = prepared_dir
             .as_deref()
             .or(sponsor_dir.as_deref().filter(|_| core.cap > 0));
@@ -150,10 +134,6 @@ impl Service {
         }
         let pending = Pending::load(&core, pending_file.as_deref()).await?;
         let classic = if let Some(config) = release {
-            ensure!(
-                matches!(genesis.as_str(), MAINNET | DEVNET) || fixture,
-                "Invalid release network."
-            );
             Some(Classic::open(&core, &config, classic_dir.as_deref().or(pending_dir)).await?)
         } else {
             None
@@ -179,16 +159,7 @@ impl Service {
             bind.is_loopback() || tls.is_some(),
             "Public listeners require TLS."
         );
-        let health_url = if cfg!(debug_assertions)
-            && fixture
-            && flag("HC_TEST_LOOPBACK_HEALTH")
-            && bind.is_loopback()
-            && tls.is_none()
-        {
-            Url::parse(&format!("http://{}/health", SocketAddr::new(bind, port)))?
-        } else {
-            Url::parse(&format!("{}/health", core.endpoint.trim_end_matches('/')))?
-        };
+        let health_url = Url::parse(&format!("{}/health", core.endpoint.trim_end_matches('/')))?;
         let mut ticket_key = Zeroizing::new([0; 32]);
         SystemRandom::new()
             .fill(&mut *ticket_key)
@@ -357,10 +328,10 @@ mod tests {
         for value in ["0", "false", "true", "yes", "01", " "] {
             assert!(on_demand(MAINNET, Some(value)).is_err());
         }
-        assert!(!on_demand(DEVNET, None)?);
-        assert!(!on_demand(DEVNET, Some("0"))?);
-        assert!(on_demand(DEVNET, Some("1"))?);
-        assert!(on_demand(DEVNET, Some("yes")).is_err());
+        assert!(!on_demand(crate::SYSTEM, None)?);
+        assert!(!on_demand(crate::SYSTEM, Some("0"))?);
+        assert!(on_demand(crate::SYSTEM, Some("1"))?);
+        assert!(on_demand(crate::SYSTEM, Some("yes")).is_err());
         Ok(())
     }
 }

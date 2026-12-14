@@ -8,7 +8,7 @@ pub use receipts::{payout_receipt, withdrawal_status};
 pub use rent::Rent;
 
 use crate::{
-    DEVNET, MAINNET, POOL, SYSTEM,
+    MAINNET, POOL, SYSTEM,
     chain::{self, Core, Quote},
     disc, key, pda, staged,
     transport::Rpc,
@@ -26,19 +26,19 @@ use std::{env, process::Stdio, time::Duration};
 use tokio::{io::AsyncWriteExt, process::Command, time::timeout};
 use url::Url;
 
-const TESTNET: &str = "4uhcVJyU9pJkvQyS88uRDiswHXSCkY3zQawwpjk2NsNY";
 const SESSION_BYTES: usize = 422;
 
 pub fn enabled(core: &Core) -> bool {
     core.cap > 0
         && !core.on_demand
-        && match core.rpc.genesis() {
-            MAINNET | TESTNET => false,
-            DEVNET => {
-                core.rpc.is_https() && env::var("HC_PUBLIC_DEVNET_SETTLEMENT").as_deref() == Ok("1")
-            }
-            _ => core.rpc.is_local() && env::var("HC_QUALIFY_WITHDRAWALS").as_deref() == Ok("1"),
-        }
+        && core.rpc.is_local()
+        && !matches!(
+            core.rpc.genesis(),
+            MAINNET
+                | "4uhcVJyU9pJkvQyS88uRDiswHXSCkY3zQawwpjk2NsNY"
+                | "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG"
+        )
+        && env::var("HC_QUALIFY_WITHDRAWALS").as_deref() == Ok("1")
 }
 
 pub async fn verify_public_proof(packet: &[u8]) -> Result<bool> {

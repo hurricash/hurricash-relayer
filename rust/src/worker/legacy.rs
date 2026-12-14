@@ -1,4 +1,4 @@
-//! Legacy proof receipts, prepared withdrawals and sponsored Devnet jobs.
+//! Legacy proof receipts, prepared withdrawals and sponsored jobs.
 use super::{Reply, Worker, archive, denied, is_hex, query};
 use crate::{
     POOL,

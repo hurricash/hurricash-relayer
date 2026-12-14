@@ -1,7 +1,6 @@
 #![forbid(unsafe_code)]
 
 pub const MAINNET: &str = "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d";
-pub const DEVNET: &str = "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG";
 pub const CLASSIC: &str = "3WoU976rjkWaXLMAaBDMRdHGogdxZLxXChrSbqfWt1ks";
 pub const POOL: &str = "3U99wa39kqXSvK2ni5MtAUUqjuWdU9brKZoRwmP7CcNL";
 pub const SYSTEM: &str = "11111111111111111111111111111111";

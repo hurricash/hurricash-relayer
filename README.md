@@ -4,7 +4,7 @@ The Rust worker accepts a public withdrawal proof and payout terms. The user cre
 
 ## Build and test
 
-Use a Unix host with stable Rust, Cargo and a C compiler. The workspace builds SQLite from source. It includes a small v1 wire-format crate for earlier Devnet withdrawals.
+Use a Unix host with stable Rust, Cargo and a C compiler. The workspace builds SQLite from source. The service requires Solana Mainnet and checks its configuration against the bundled deployment pins. Older wire formats remain in offline regression tests.
 
 ```sh
 git clone https://github.com/hurricash/hurricash-relayer.git
@@ -17,7 +17,7 @@ The tests exercise transaction encoding, RPC selection, worker accounting, chall
 
 ## Worker setup
 
-Check the [Solana registry](https://hurri.cash/relayers) first. During bootstrap only the designated operator can register a worker. Once the registry activates HURRI staking, the operator must meet the 2,000 HURRI minimum. The operator sets the withdrawal fee between 25 and 35 basis points.
+Check the [Solana registry](https://hurri.cash/relayers) first. During bootstrap only the designated operator can register a worker. Once the registry activates HURRI staking, the operator must meet the 2,000 HURRI minimum. The operator sets the withdrawal fee between 25 and 35 basis points. The Mainnet pools accept 0.1, 1, 10, 25, 50 and 100 SOL.
 
 Keep the operator key offline. Run the following commands under the service account to create a separate worker wallet outside the checkout. The command prints the worker's public address. If the file already exists it checks the file and reads the existing address.
 
@@ -28,7 +28,7 @@ export HC_WORKER_KEYPAIR="$HOME/.config/hurricash/worker.json"
 target/release/hc-relayer provision "$HC_WORKER_KEYPAIR"
 ```
 
-Register the public worker address, an HTTPS endpoint and the fee with the operator wallet. The worker needs enough SOL for the configured reserve and the next network fee. Copy the **Relayer record** address from the registry. It differs from the worker address.
+Register the public worker address, an HTTPS endpoint and the fee with the operator wallet. Keep the 0.05 SOL registry reserve plus enough SOL for the next network fees. The worker pays the network fee when it submits a transaction. Account rent for the spend record is funded at deposit. Copy the **Relayer record** address from the registry. It differs from the worker address.
 
 ### Classic Mainnet
 

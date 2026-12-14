@@ -1,10 +1,12 @@
 //! Compare a native worker to synthetic TypeScript captures. Every test starts
 //! a fresh loopback RPC and uses a key derived from the public fixture label.
+mod common;
 use anyhow::{Context, Result};
 use axum::{Json, Router, extract::State, routing::post};
 use base64::{Engine, engine::general_purpose::STANDARD};
+use common::FIXTURE_GENESIS;
 use hurricash_server::{
-    CLASSIC, DEVNET, POOL,
+    CLASSIC, POOL,
     chain::Core,
     classic::Classic,
     key, pda,
@@ -73,7 +75,7 @@ impl Mock {
             data["accounts"][id.as_str().unwrap_or_default()].clone()
         };
         match method {
-            "getGenesisHash" => json!(DEVNET),
+            "getGenesisHash" => json!(FIXTURE_GENESIS),
             "getSlot" => json!(2000),
             "getLatestBlockhash" => {
                 let end = ctl.get("blockhashExpiry").cloned().unwrap_or(json!(900));
@@ -191,7 +193,7 @@ impl Harness {
         let endpoint = format!("http://{}", listener.local_addr()?);
         let seed = Sha256::digest(b"Hurricash/Classic fixture/worker");
         let core = Core {
-            rpc: Rpc::new(DEVNET, vec![endpoint], false)?,
+            rpc: Rpc::new(FIXTURE_GENESIS, vec![endpoint], false)?,
             signer: Signer::from_seed(&seed.into())?,
             record: data["record"]
                 .as_str()
@@ -526,7 +528,7 @@ fn change_operator(data: &mut Value, replace: impl FnOnce(&mut [u8])) -> Result<
 
 #[tokio::test]
 async fn on_demand_enforces_the_stake_threshold_after_bootstrap() -> Result<()> {
-    let registry = pda(POOL, &[b"registry", &key(DEVNET)?])?;
+    let registry = pda(POOL, &[b"registry", &key(FIXTURE_GENESIS)?])?;
     let minimum = 2_000_000_000_u64;
     for program in [
         "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",

@@ -1,9 +1,11 @@
 //! Offline comparison against the SDK transaction encoder and the original worker.
+mod common;
 use anyhow::{Context, Result};
 use axum::{Json, Router, extract::State, routing::post};
 use base64::{Engine, engine::general_purpose::STANDARD};
+use common::FIXTURE_GENESIS;
 use hurricash_server::{
-    DEVNET, MAINNET, POOL, SYSTEM,
+    MAINNET, POOL, SYSTEM,
     chain::{Core, Quote},
     key, pda,
     prepared::{self, Point, Prepared, Rent, Request},
@@ -209,8 +211,7 @@ fn isolated(name: &str, verifier: Option<&std::path::Path>) -> Result<bool> {
         .args(["--exact", name, "--nocapture"])
         .env_clear()
         .env("HC_PREPARED_SELFTEST", name)
-        .env("HC_QUALIFY_WITHDRAWALS", "1")
-        .env("HC_PUBLIC_DEVNET_SETTLEMENT", "1");
+        .env("HC_QUALIFY_WITHDRAWALS", "1");
     if let Some(path) = verifier {
         command.env("HC_PROOF_VERIFIER", path);
     }
@@ -649,18 +650,18 @@ async fn session_and_liveness_must_still_match() -> Result<()> {
     core.cap = 10000;
     for genesis in [
         MAINNET,
-        DEVNET,
+        FIXTURE_GENESIS,
         "4uhcVJyU9pJkvQyS88uRDiswHXSCkY3zQawwpjk2NsNY",
     ] {
         core.rpc = Rpc::new(genesis, vec!["http://127.0.0.1:8000".to_owned()], false)?;
         assert!(!prepared::enabled(&core));
     }
     core.rpc = Rpc::new(
-        DEVNET,
-        vec!["https://devnet.example.invalid".to_owned()],
+        FIXTURE_GENESIS,
+        vec!["https://unregistered.example.invalid".to_owned()],
         false,
     )?;
-    assert!(prepared::enabled(&core));
+    assert!(!prepared::enabled(&core));
 
     // Host-only registry URLs acquire a slash when the worker parses its configuration.
     let mut d = original.clone();

@@ -1,5 +1,5 @@
 use super::{Terms, lower_hex, safe_integer};
-use crate::{CLASSIC, DEVNET, MAINNET, POOL, SYSTEM, chain, key, pda, transport::Rpc};
+use crate::{CLASSIC, MAINNET, POOL, SYSTEM, chain, key, pda, transport::Rpc};
 use anyhow::{Context, Result, ensure};
 use base64::{Engine, engine::general_purpose::STANDARD};
 use serde::Serialize;
@@ -18,10 +18,7 @@ struct Pin {
 impl Pin {
     fn parse(pin: &Value, genesis: &str) -> Result<Self> {
         let slot = safe_integer(&pin["slot"]).context("Missing deployment slot.")?;
-        ensure!(
-            slot > 0 || !matches!(genesis, DEVNET | MAINNET),
-            "Invalid deployment slot."
-        );
+        ensure!(slot > 0 || genesis != MAINNET, "Invalid deployment slot.");
         let sha256 = pin["sha256"]
             .as_str()
             .context("Missing program digest.")?
@@ -86,6 +83,14 @@ impl Release {
         let genesis = rpc.genesis();
         key(genesis)?;
         ensure!(pin["genesis"] == genesis, "Wrong Classic network.");
+        if genesis == MAINNET {
+            let expected: Value =
+                serde_json::from_str(include_str!("../../../releases/mainnet.json"))?;
+            ensure!(
+                pin == expected,
+                "Deployment does not match the bundled Mainnet release."
+            );
+        }
         Ok(Self {
             genesis: genesis.to_owned(),
             pool: Pin::parse(&pin, genesis)?,
@@ -236,5 +241,30 @@ impl Pool {
             200,
             json!({"state":"finalized","settlementSlot":slot}),
         )))
+    }
+}
+
+#[cfg(test)]
+mod deployment_tests {
+    use super::*;
+
+    #[test]
+    fn mainnet_requires_both_pins() -> Result<()> {
+        let rpc = Rpc::new(MAINNET, vec!["https://example.invalid".to_owned()], false)?;
+        let raw = include_str!("../../../releases/mainnet.json");
+        Release::parse(raw, &rpc)?;
+        for target in ["", "/registry"] {
+            for field in ["slot", "authority", "sha256"] {
+                let mut changed: Value = serde_json::from_str(raw)?;
+                let entry = changed.pointer_mut(target).unwrap();
+                entry[field] = match field {
+                    "slot" => json!(1),
+                    "authority" => Value::Null,
+                    _ => json!("a".repeat(64)),
+                };
+                assert!(Release::parse(&changed.to_string(), &rpc).is_err());
+            }
+        }
+        Ok(())
     }
 }

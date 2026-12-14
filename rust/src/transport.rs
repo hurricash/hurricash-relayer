@@ -4,7 +4,7 @@
 //! sending. If an acknowledgement is lost, the only safe retry is the same
 //! signed message after querying its signature on the next provider.
 
-use crate::{DEVNET, MAINNET, helius_url, http_client, wire};
+use crate::{MAINNET, helius_url, http_client, wire};
 use anyhow::{Result, bail, ensure};
 use base64::{Engine, engine::general_purpose::STANDARD};
 use reqwest::Client;
@@ -26,10 +26,6 @@ use tokio::{
 };
 use url::Url;
 
-const DEVNET_URLS: &[&str] = &[
-    "https://api.devnet.solana.com",
-    "https://solana-devnet.gateway.tatum.io",
-];
 const MAINNET_URLS: &[&str] = &[
     "https://solana-rpc.publicnode.com",
     "https://solana.api.pocket.network",
@@ -309,12 +305,10 @@ fn quota(url: &Url) -> (SharedBudget, Duration) {
         && url.path() == "/"
         && url.port().is_none();
     let (key, spacing) = match url.host_str() {
-        Some("solana-devnet.gateway.tatum.io" | "solana-mainnet.gateway.tatum.io") if anonymous => {
-            ("tatum-public", 12_100)
+        Some("solana-mainnet.gateway.tatum.io") if anonymous => ("tatum-public", 12_100),
+        Some("api.mainnet.solana.com" | "api.mainnet-beta.solana.com") if anonymous => {
+            (url.as_str(), 320)
         }
-        Some(
-            "api.devnet.solana.com" | "api.mainnet.solana.com" | "api.mainnet-beta.solana.com",
-        ) if anonymous => (url.as_str(), 320),
         _ if local(url) => (url.as_str(), 0),
         // The worker's normal interval is longer than Pocket's 32 ms floor.
         _ => (url.as_str(), 180),
@@ -564,7 +558,6 @@ impl Rpc {
                 MAINNET_URLS,
                 get("HC_HELIUS_KEY_FILE"),
             ),
-            DEVNET => ("HC_PUBLIC_DEVNET_RPC_URLS", DEVNET_URLS, None),
             _ => bail!("Set HC_RPC or configure RPC selection for a public network genesis."),
         };
         let listed = get(variable);
@@ -1102,13 +1095,12 @@ mod tests {
     #[test]
     fn pinned_endpoint_wins_for_all_clusters() -> Result<()> {
         let pin = "http://127.0.0.1:8899/";
-        for genesis in [MAINNET, DEVNET, crate::SYSTEM] {
+        for genesis in [MAINNET, crate::SYSTEM] {
             let rpc = configured(
                 genesis,
                 &[
                     ("HC_RPC", " http://127.0.0.1:8899 "),
                     ("HC_PUBLIC_MAINNET_RPC_URLS", "invalid"),
-                    ("HC_PUBLIC_DEVNET_RPC_URLS", "invalid"),
                     ("HC_HELIUS_KEY_FILE", "missing"),
                     ("HC_RPC_MODE", "public"),
                 ],
@@ -1121,7 +1113,6 @@ mod tests {
         let rpc = configured(MAINNET, &[("HC_RPC", "https://pinned.invalid")])?;
         assert!(rpc.is_https() && !rpc.is_local());
         assert!(configured(crate::SYSTEM, &[("HC_RPC_MODE", "public")]).is_err());
-        assert!(configured(DEVNET, &[]).is_err());
         assert!(configured(MAINNET, &[]).is_err());
         Ok(())
     }
@@ -1130,17 +1121,15 @@ mod tests {
     fn public_routes_have_shared_anonymous_quotas_and_explicit_primary_only_on_mainnet()
     -> Result<()> {
         let public = [("HC_RPC_MODE", "public")];
-        let dev = configured(DEVNET, &public)?;
         let main = configured(MAINNET, &public)?;
-        let a = &dev.0.providers;
+        let other = configured(MAINNET, &public)?;
         let b = &main.0.providers;
-        assert_eq!((a.len(), b.len()), (2, 3));
-        assert!(!dev.0.primary && !main.0.primary);
-        assert_eq!(a[0].spacing, Duration::from_millis(320));
+        assert_eq!(b.len(), 3);
+        assert!(!main.0.primary);
         assert_eq!(b[1].spacing, Duration::from_millis(180));
-        assert_eq!(a[1].spacing, Duration::from_millis(12_100));
-        assert!(Arc::ptr_eq(&a[1].budget, &b[2].budget));
-        assert!(!Arc::ptr_eq(&a[0].budget, &b[0].budget));
+        assert_eq!(b[2].spacing, Duration::from_millis(12_100));
+        assert!(Arc::ptr_eq(&other.0.providers[2].budget, &b[2].budget));
+        assert!(!Arc::ptr_eq(&b[1].budget, &b[0].budget));
         assert_eq!(main.0.lifetime, Duration::from_millis(108_900));
 
         let file = tempfile::NamedTempFile::new()?;
@@ -1161,7 +1150,7 @@ mod tests {
             Some("mainnet.helius-rpc.com")
         );
         assert_eq!(main.0.providers[1].url.host_str(), Some("backup.invalid"));
-        assert!(configured(DEVNET, &overrides).is_err());
+        assert!(configured(crate::SYSTEM, &overrides).is_err());
         Ok(())
     }
 
@@ -1175,13 +1164,13 @@ mod tests {
             "not a url",
         ] {
             let list = json!([input]).to_string();
-            let err = configured(DEVNET, &[("HC_PUBLIC_DEVNET_RPC_URLS", &list)]).err();
+            let err = configured(MAINNET, &[("HC_PUBLIC_MAINNET_RPC_URLS", &list)]).err();
             assert!(err.is_some() && !format!("{err:?}").contains("synthetic"));
         }
         for input in ["[]", "not JSON", "{}", "[null]"] {
             assert!(configured(MAINNET, &[("HC_PUBLIC_MAINNET_RPC_URLS", input)]).is_err());
         }
-        assert!(configured(DEVNET, &[("HC_RPC", "http://remote.invalid")]).is_err());
+        assert!(configured(MAINNET, &[("HC_RPC", "http://remote.invalid")]).is_err());
     }
 
     #[test]
