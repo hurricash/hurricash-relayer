@@ -529,7 +529,8 @@ fn change_operator(data: &mut Value, replace: impl FnOnce(&mut [u8])) -> Result<
 #[tokio::test]
 async fn on_demand_enforces_the_stake_threshold_after_bootstrap() -> Result<()> {
     let registry = pda(POOL, &[b"registry", &key(FIXTURE_GENESIS)?])?;
-    let minimum = 2_000_000_000_u64;
+    let supply = 1_000_000_000_000_001_u64;
+    let minimum = 5_000_000_000_001_u64;
     for program in [
         "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
         "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
@@ -540,6 +541,7 @@ async fn on_demand_enforces_the_stake_threshold_after_bootstrap() -> Result<()> 
             let mut reg = STANDARD.decode(field.as_str().context("Missing registry")?)?;
             reg[72..104].copy_from_slice(&key(program)?);
             reg[104] = 6;
+            reg.extend_from_slice(&supply.to_le_bytes());
             *field = json!(STANDARD.encode(reg));
             change_operator(&mut data, |op| {
                 op[104..112].copy_from_slice(&units.to_le_bytes());

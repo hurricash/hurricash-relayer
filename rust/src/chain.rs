@@ -219,7 +219,7 @@ impl Directory {
         };
         let reg = data(reg, POOL)?;
         ensure!(
-            reg.len() == 113
+            matches!(reg.len(), 113 | 121)
                 && reg.starts_with(&disc("account", "Registry"))
                 && reg[8..40] == key(genesis)?,
             "Invalid registry."
@@ -244,10 +244,14 @@ impl Directory {
         let units = u64::from_le_bytes(at(&op, 104)?);
         let staked = match token.as_str() {
             SYSTEM => {
-                ensure!(decimals == 0, "Invalid bootstrap registry.");
+                ensure!(reg.len() == 113 && decimals == 0, "Invalid bootstrap registry.");
                 owner == mint && units == 0
             }
-            SPL | SPL_2022 => units >= 2000 * 10u64.pow(decimals),
+            SPL | SPL_2022 => {
+                let supply = u64::from_le_bytes(at(&reg, 113)?);
+                ensure!(supply > 0, "Missing HURRI supply snapshot.");
+                units >= supply.div_ceil(200)
+            }
             _ => anyhow::bail!("Invalid registry token program."),
         };
         let fee_bps = u16::from_le_bytes(at(&op, 112)?);

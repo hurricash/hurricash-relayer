@@ -17,7 +17,7 @@ The tests exercise transaction encoding, RPC selection, worker accounting, chall
 
 ## Worker setup
 
-Check the [Solana registry](https://hurri.cash/relayers) first. During bootstrap only the designated operator can register a worker. Once the registry activates HURRI staking, the operator must meet the 2,000 HURRI minimum. The operator sets the withdrawal fee between 25 and 35 basis points. The Mainnet pools accept 0.1, 1, 10, 25, 50 and 100 SOL.
+Check the [Solana registry](https://hurri.cash/relayers) first. During bootstrap only the designated operator can register a worker. Public registration requires the registry and pool upgrade followed by mint activation. Each operator will need 0.5% of the total HURRI supply recorded at activation. The worker compares raw balances against that fixed minimum, rounded up to the nearest base unit. The operator sets the withdrawal fee between 25 and 35 basis points. The Mainnet pools accept 0.1, 1, 10, 25, 50 and 100 SOL.
 
 Keep the operator key offline. Run the following commands under the service account to create a separate worker wallet outside the checkout. The command prints the worker's public address. If the file already exists it checks the file and reads the existing address.
 
