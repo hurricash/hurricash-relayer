@@ -1,0 +1,11 @@
+{
+  "genesis": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
+  "slot": 480360199,
+  "sha256": "4d71802bd33353f58b138912856514fd6691ecadab96d3204f4f897757c4772d",
+  "authority": "BGjy5Lk445GECyGm1G6i2LfUEfRHSx4ypZiPD4EDLYRk",
+  "registry": {
+    "slot": 480359532,
+    "sha256": "1027e8288615772e3240d99264ef8dc0695674413b1bd92fe563e4995397575d",
+    "authority": "BGjy5Lk445GECyGm1G6i2LfUEfRHSx4ypZiPD4EDLYRk"
+  }
+}

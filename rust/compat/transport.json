@@ -1,0 +1,3301 @@
+[
+  {
+    "name": "round robin",
+    "count": 3,
+    "primary": false,
+    "steps": [
+      {
+        "method": "getSlot",
+        "params": [
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": 63
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "getSlot",
+            "params": [
+              {
+                "commitment": "finalized"
+              }
+            ],
+            "reply": {
+              "result": 63
+            }
+          }
+        ]
+      },
+      {
+        "method": "getSlot",
+        "params": [
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": 64
+        },
+        "calls": [
+          {
+            "index": 1,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 1,
+            "method": "getSlot",
+            "params": [
+              {
+                "commitment": "finalized",
+                "minContextSlot": 63
+              }
+            ],
+            "reply": {
+              "result": 64
+            }
+          }
+        ]
+      },
+      {
+        "method": "getSlot",
+        "params": [
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": 65
+        },
+        "calls": [
+          {
+            "index": 2,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 2,
+            "method": "getSlot",
+            "params": [
+              {
+                "commitment": "finalized",
+                "minContextSlot": 64
+              }
+            ],
+            "reply": {
+              "result": 65
+            }
+          }
+        ]
+      },
+      {
+        "method": "getSlot",
+        "params": [
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": 66
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getSlot",
+            "params": [
+              {
+                "commitment": "finalized",
+                "minContextSlot": 65
+              }
+            ],
+            "reply": {
+              "result": 66
+            }
+          }
+        ]
+      },
+      {
+        "method": "getSlot",
+        "params": [
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": 67
+        },
+        "calls": [
+          {
+            "index": 1,
+            "method": "getSlot",
+            "params": [
+              {
+                "commitment": "finalized",
+                "minContextSlot": 66
+              }
+            ],
+            "reply": {
+              "result": 67
+            }
+          }
+        ]
+      },
+      {
+        "method": "getSlot",
+        "params": [
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": 68
+        },
+        "calls": [
+          {
+            "index": 2,
+            "method": "getSlot",
+            "params": [
+              {
+                "commitment": "finalized",
+                "minContextSlot": 67
+              }
+            ],
+            "reply": {
+              "result": 68
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "verified primary and rotating backups",
+    "count": 3,
+    "primary": true,
+    "steps": [
+      {
+        "method": "getSlot",
+        "params": [
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": 14
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "getSlot",
+            "params": [
+              {
+                "commitment": "finalized"
+              }
+            ],
+            "reply": {
+              "result": 14
+            }
+          }
+        ]
+      },
+      {
+        "method": "getSlot",
+        "params": [
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": 14
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getSlot",
+            "params": [
+              {
+                "commitment": "finalized",
+                "minContextSlot": 14
+              }
+            ],
+            "reply": {
+              "result": 14
+            }
+          }
+        ]
+      },
+      {
+        "method": "getSlot",
+        "params": [
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": 14
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getSlot",
+            "params": [
+              {
+                "commitment": "finalized",
+                "minContextSlot": 14
+              }
+            ],
+            "reply": {
+              "http": 429,
+              "retry": "60"
+            }
+          },
+          {
+            "index": 1,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 1,
+            "method": "getSlot",
+            "params": [
+              {
+                "commitment": "finalized",
+                "minContextSlot": 14
+              }
+            ],
+            "reply": {
+              "result": 14
+            }
+          }
+        ]
+      },
+      {
+        "method": "getSlot",
+        "params": [
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": 14
+        },
+        "calls": [
+          {
+            "index": 2,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 2,
+            "method": "getSlot",
+            "params": [
+              {
+                "commitment": "finalized",
+                "minContextSlot": 14
+              }
+            ],
+            "reply": {
+              "result": 14
+            }
+          }
+        ]
+      },
+      {
+        "method": "getSlot",
+        "params": [
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": 14
+        },
+        "calls": [
+          {
+            "index": 1,
+            "method": "getSlot",
+            "params": [
+              {
+                "commitment": "finalized",
+                "minContextSlot": 14
+              }
+            ],
+            "reply": {
+              "result": 14
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "cached genesis",
+    "count": 1,
+    "primary": false,
+    "steps": [
+      {
+        "method": "getGenesisHash",
+        "params": [],
+        "answer": {
+          "result": "$genesis"
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          }
+        ]
+      },
+      {
+        "method": "getGenesisHash",
+        "params": [],
+        "answer": {
+          "result": "$genesis"
+        },
+        "calls": []
+      },
+      {
+        "method": "getSlot",
+        "params": [
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": 42
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getSlot",
+            "params": [
+              {
+                "commitment": "finalized"
+              }
+            ],
+            "reply": {
+              "result": 42
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "wrong cluster quarantined",
+    "count": 2,
+    "primary": false,
+    "steps": [
+      {
+        "method": "sendTransaction",
+        "params": [
+          "$legacy",
+          {
+            "encoding": "base64",
+            "skipPreflight": false
+          }
+        ],
+        "answer": {
+          "result": "$sig"
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$other"
+            }
+          },
+          {
+            "index": 1,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 1,
+            "method": "sendTransaction",
+            "params": [
+              "$legacy",
+              {
+                "encoding": "base64",
+                "skipPreflight": false
+              }
+            ],
+            "reply": {
+              "result": "$sig"
+            }
+          }
+        ]
+      },
+      {
+        "method": "getSlot",
+        "params": [
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": 42
+        },
+        "calls": [
+          {
+            "index": 1,
+            "method": "getSlot",
+            "params": [
+              {
+                "commitment": "finalized"
+              }
+            ],
+            "reply": {
+              "result": 42
+            }
+          }
+        ]
+      },
+      {
+        "method": "getSlot",
+        "params": [
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": 42
+        },
+        "calls": [
+          {
+            "index": 1,
+            "method": "getSlot",
+            "params": [
+              {
+                "commitment": "finalized",
+                "minContextSlot": 42
+              }
+            ],
+            "reply": {
+              "result": 42
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "no matching cluster",
+    "count": 2,
+    "primary": false,
+    "steps": [
+      {
+        "method": "sendTransaction",
+        "params": [
+          "$legacy",
+          {
+            "encoding": "base64",
+            "skipPreflight": false
+          }
+        ],
+        "answer": {
+          "kind": "genesis",
+          "retry": null
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$other"
+            }
+          },
+          {
+            "index": 1,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$other"
+            }
+          }
+        ]
+      },
+      {
+        "method": "getSlot",
+        "params": [
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "kind": "genesis",
+          "retry": null
+        },
+        "calls": []
+      }
+    ]
+  },
+  {
+    "name": "stale account read",
+    "count": 2,
+    "primary": false,
+    "steps": [
+      {
+        "method": "getSlot",
+        "params": [
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": 101
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "getSlot",
+            "params": [
+              {
+                "commitment": "finalized"
+              }
+            ],
+            "reply": {
+              "result": 101
+            }
+          }
+        ]
+      },
+      {
+        "method": "getBalance",
+        "params": [
+          "$account",
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": {
+            "context": {
+              "slot": 102
+            },
+            "value": 0
+          }
+        },
+        "calls": [
+          {
+            "index": 1,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 1,
+            "method": "getBalance",
+            "params": [
+              "$account",
+              {
+                "commitment": "finalized",
+                "minContextSlot": 101
+              }
+            ],
+            "reply": {
+              "result": {
+                "context": {
+                  "slot": 100
+                },
+                "value": 1
+              }
+            }
+          },
+          {
+            "index": 0,
+            "method": "getBalance",
+            "params": [
+              "$account",
+              {
+                "commitment": "finalized",
+                "minContextSlot": 101
+              }
+            ],
+            "reply": {
+              "result": {
+                "context": {
+                  "slot": 102
+                },
+                "value": 0
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "slot floor",
+    "count": 2,
+    "primary": false,
+    "steps": [
+      {
+        "method": "getSlot",
+        "params": [
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": 45
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "getSlot",
+            "params": [
+              {
+                "commitment": "finalized"
+              }
+            ],
+            "reply": {
+              "result": 45
+            }
+          }
+        ]
+      },
+      {
+        "method": "getSlot",
+        "params": [
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": 45
+        },
+        "calls": [
+          {
+            "index": 1,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 1,
+            "method": "getSlot",
+            "params": [
+              {
+                "commitment": "finalized",
+                "minContextSlot": 45
+              }
+            ],
+            "reply": {
+              "result": 44
+            }
+          },
+          {
+            "index": 0,
+            "method": "getSlot",
+            "params": [
+              {
+                "commitment": "finalized",
+                "minContextSlot": 45
+              }
+            ],
+            "reply": {
+              "result": 45
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "height floor",
+    "count": 2,
+    "primary": false,
+    "steps": [
+      {
+        "method": "getBlockHeight",
+        "params": [
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": 309
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "getBlockHeight",
+            "params": [
+              {
+                "commitment": "finalized"
+              }
+            ],
+            "reply": {
+              "result": 309
+            }
+          }
+        ]
+      },
+      {
+        "method": "getBlockHeight",
+        "params": [
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": 309
+        },
+        "calls": [
+          {
+            "index": 1,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 1,
+            "method": "getBlockHeight",
+            "params": [
+              {
+                "commitment": "finalized"
+              }
+            ],
+            "reply": {
+              "result": 305
+            }
+          },
+          {
+            "index": 0,
+            "method": "getBlockHeight",
+            "params": [
+              {
+                "commitment": "finalized"
+              }
+            ],
+            "reply": {
+              "result": 309
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "caller supplied newer floor",
+    "count": 2,
+    "primary": false,
+    "steps": [
+      {
+        "method": "getSlot",
+        "params": [
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": 111
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "getSlot",
+            "params": [
+              {
+                "commitment": "finalized"
+              }
+            ],
+            "reply": {
+              "result": 111
+            }
+          }
+        ]
+      },
+      {
+        "method": "getAccountInfo",
+        "params": [
+          "$account",
+          {
+            "minContextSlot": 130
+          }
+        ],
+        "answer": {
+          "result": {
+            "context": {
+              "slot": 130
+            },
+            "value": null
+          }
+        },
+        "calls": [
+          {
+            "index": 1,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 1,
+            "method": "getAccountInfo",
+            "params": [
+              "$account",
+              {
+                "minContextSlot": 130
+              }
+            ],
+            "reply": {
+              "result": {
+                "context": {
+                  "slot": 130
+                },
+                "value": null
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "confirmed reads do not raise finality",
+    "count": 2,
+    "primary": false,
+    "steps": [
+      {
+        "method": "getBalance",
+        "params": [
+          "$account",
+          {
+            "commitment": "confirmed"
+          }
+        ],
+        "answer": {
+          "result": {
+            "context": {
+              "slot": 42
+            },
+            "value": 100
+          }
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "getBalance",
+            "params": [
+              "$account",
+              {
+                "commitment": "confirmed"
+              }
+            ],
+            "reply": {
+              "result": {
+                "context": {
+                  "slot": 42
+                },
+                "value": 100
+              }
+            }
+          }
+        ]
+      },
+      {
+        "method": "getSlot",
+        "params": [
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": 14
+        },
+        "calls": [
+          {
+            "index": 1,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 1,
+            "method": "getSlot",
+            "params": [
+              {
+                "commitment": "finalized"
+              }
+            ],
+            "reply": {
+              "result": 14
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "finalized transaction never vanishes",
+    "count": 2,
+    "primary": false,
+    "steps": [
+      {
+        "method": "getSignatureStatuses",
+        "params": [
+          [
+            "$sig"
+          ],
+          {
+            "searchTransactionHistory": true
+          }
+        ],
+        "answer": {
+          "result": {
+            "context": {
+              "slot": 120
+            },
+            "value": [
+              {
+                "slot": 110,
+                "err": null,
+                "confirmationStatus": "finalized"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "getSignatureStatuses",
+            "params": [
+              [
+                "$sig"
+              ],
+              {
+                "searchTransactionHistory": true
+              }
+            ],
+            "reply": {
+              "result": {
+                "context": {
+                  "slot": 120
+                },
+                "value": [
+                  {
+                    "slot": 110,
+                    "err": null,
+                    "confirmationStatus": "finalized"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "method": "getTransaction",
+        "params": [
+          "$sig",
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": {
+            "slot": 110
+          }
+        },
+        "calls": [
+          {
+            "index": 1,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 1,
+            "method": "getTransaction",
+            "params": [
+              "$sig",
+              {
+                "commitment": "finalized"
+              }
+            ],
+            "reply": {
+              "result": null
+            }
+          },
+          {
+            "index": 0,
+            "method": "getTransaction",
+            "params": [
+              "$sig",
+              {
+                "commitment": "finalized"
+              }
+            ],
+            "reply": {
+              "result": {
+                "slot": 110
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "finalized signature never disappears",
+    "count": 2,
+    "primary": false,
+    "steps": [
+      {
+        "method": "getSignatureStatuses",
+        "params": [
+          [
+            "$sig"
+          ],
+          {
+            "searchTransactionHistory": true
+          }
+        ],
+        "answer": {
+          "result": {
+            "context": {
+              "slot": 120
+            },
+            "value": [
+              {
+                "slot": 110,
+                "err": null,
+                "confirmationStatus": "finalized"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "getSignatureStatuses",
+            "params": [
+              [
+                "$sig"
+              ],
+              {
+                "searchTransactionHistory": true
+              }
+            ],
+            "reply": {
+              "result": {
+                "context": {
+                  "slot": 120
+                },
+                "value": [
+                  {
+                    "slot": 110,
+                    "err": null,
+                    "confirmationStatus": "finalized"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "method": "getSignatureStatuses",
+        "params": [
+          [
+            "$sig"
+          ],
+          {
+            "searchTransactionHistory": true
+          }
+        ],
+        "answer": {
+          "result": {
+            "context": {
+              "slot": 120
+            },
+            "value": [
+              {
+                "slot": 110,
+                "err": null,
+                "confirmationStatus": "finalized"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "index": 1,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 1,
+            "method": "getSignatureStatuses",
+            "params": [
+              [
+                "$sig"
+              ],
+              {
+                "searchTransactionHistory": true
+              }
+            ],
+            "reply": {
+              "result": {
+                "context": {
+                  "slot": 120
+                },
+                "value": [
+                  null
+                ]
+              }
+            }
+          },
+          {
+            "index": 0,
+            "method": "getSignatureStatuses",
+            "params": [
+              [
+                "$sig"
+              ],
+              {
+                "searchTransactionHistory": true
+              }
+            ],
+            "reply": {
+              "result": {
+                "context": {
+                  "slot": 120
+                },
+                "value": [
+                  {
+                    "slot": 110,
+                    "err": null,
+                    "confirmationStatus": "finalized"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "accepted peer first, missing status checked elsewhere",
+    "count": 2,
+    "primary": false,
+    "steps": [
+      {
+        "method": "sendTransaction",
+        "params": [
+          "$legacy",
+          {
+            "encoding": "base64",
+            "skipPreflight": false
+          }
+        ],
+        "answer": {
+          "result": "$sig"
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "sendTransaction",
+            "params": [
+              "$legacy",
+              {
+                "encoding": "base64",
+                "skipPreflight": false
+              }
+            ],
+            "reply": {
+              "result": "$sig"
+            }
+          }
+        ]
+      },
+      {
+        "method": "getSignatureStatuses",
+        "params": [
+          [
+            "$sig"
+          ],
+          {
+            "searchTransactionHistory": true
+          }
+        ],
+        "answer": {
+          "result": {
+            "context": {
+              "slot": 120
+            },
+            "value": [
+              {
+                "slot": 110,
+                "err": null,
+                "confirmationStatus": "finalized"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getSignatureStatuses",
+            "params": [
+              [
+                "$sig"
+              ],
+              {
+                "searchTransactionHistory": true
+              }
+            ],
+            "reply": {
+              "result": {
+                "context": {
+                  "slot": 120
+                },
+                "value": [
+                  null
+                ]
+              }
+            }
+          },
+          {
+            "index": 1,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 1,
+            "method": "getSignatureStatuses",
+            "params": [
+              [
+                "$sig"
+              ],
+              {
+                "searchTransactionHistory": true
+              }
+            ],
+            "reply": {
+              "result": {
+                "context": {
+                  "slot": 120
+                },
+                "value": [
+                  {
+                    "slot": 110,
+                    "err": null,
+                    "confirmationStatus": "finalized"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "lost response already finalized",
+    "count": 2,
+    "primary": false,
+    "steps": [
+      {
+        "method": "sendTransaction",
+        "params": [
+          "$legacy",
+          {
+            "encoding": "base64",
+            "skipPreflight": false
+          }
+        ],
+        "answer": {
+          "result": "$sig"
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "sendTransaction",
+            "params": [
+              "$legacy",
+              {
+                "encoding": "base64",
+                "skipPreflight": false
+              }
+            ],
+            "reply": {
+              "drop": true
+            }
+          },
+          {
+            "index": 1,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 1,
+            "method": "getSignatureStatuses",
+            "params": [
+              [
+                "$sig"
+              ],
+              {
+                "searchTransactionHistory": true
+              }
+            ],
+            "reply": {
+              "result": {
+                "context": {
+                  "slot": 120
+                },
+                "value": [
+                  {
+                    "slot": 110,
+                    "err": null,
+                    "confirmationStatus": "finalized"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "method": "getBalance",
+        "params": [
+          "$account",
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": {
+            "context": {
+              "slot": 120
+            },
+            "value": 42
+          }
+        },
+        "calls": [
+          {
+            "index": 1,
+            "method": "getBalance",
+            "params": [
+              "$account",
+              {
+                "commitment": "finalized",
+                "minContextSlot": 110
+              }
+            ],
+            "reply": {
+              "result": {
+                "context": {
+                  "slot": 120
+                },
+                "value": 42
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "wrong genesis and ambiguous response",
+    "count": 3,
+    "primary": true,
+    "steps": [
+      {
+        "method": "sendTransaction",
+        "params": [
+          "$legacy",
+          {
+            "encoding": "base64",
+            "skipPreflight": false
+          }
+        ],
+        "answer": {
+          "result": "$sig"
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$other"
+            }
+          },
+          {
+            "index": 1,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 1,
+            "method": "sendTransaction",
+            "params": [
+              "$legacy",
+              {
+                "encoding": "base64",
+                "skipPreflight": false
+              }
+            ],
+            "reply": {
+              "drop": true
+            }
+          },
+          {
+            "index": 2,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 2,
+            "method": "getSignatureStatuses",
+            "params": [
+              [
+                "$sig"
+              ],
+              {
+                "searchTransactionHistory": true
+              }
+            ],
+            "reply": {
+              "result": {
+                "context": {
+                  "slot": 120
+                },
+                "value": [
+                  {
+                    "slot": 110,
+                    "err": null,
+                    "confirmationStatus": "finalized"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "retry identical bytes after absent receipt",
+    "count": 2,
+    "primary": false,
+    "steps": [
+      {
+        "method": "sendTransaction",
+        "params": [
+          "$legacy",
+          {
+            "encoding": "base64",
+            "skipPreflight": false
+          }
+        ],
+        "answer": {
+          "result": "$sig"
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "sendTransaction",
+            "params": [
+              "$legacy",
+              {
+                "encoding": "base64",
+                "skipPreflight": false
+              }
+            ],
+            "reply": {
+              "drop": true
+            }
+          },
+          {
+            "index": 1,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 1,
+            "method": "getSignatureStatuses",
+            "params": [
+              [
+                "$sig"
+              ],
+              {
+                "searchTransactionHistory": true
+              }
+            ],
+            "reply": {
+              "result": {
+                "context": {
+                  "slot": 120
+                },
+                "value": [
+                  null
+                ]
+              }
+            }
+          },
+          {
+            "index": 1,
+            "method": "sendTransaction",
+            "params": [
+              "$legacy",
+              {
+                "encoding": "base64",
+                "skipPreflight": false
+              }
+            ],
+            "reply": {
+              "result": "$sig"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "HTTP 503 on send followed by reconciliation",
+    "count": 2,
+    "primary": false,
+    "steps": [
+      {
+        "method": "sendTransaction",
+        "params": [
+          "$legacy",
+          {
+            "encoding": "base64",
+            "skipPreflight": false
+          }
+        ],
+        "answer": {
+          "result": "$sig"
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "sendTransaction",
+            "params": [
+              "$legacy",
+              {
+                "encoding": "base64",
+                "skipPreflight": false
+              }
+            ],
+            "reply": {
+              "http": 503
+            }
+          },
+          {
+            "index": 1,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 1,
+            "method": "getSignatureStatuses",
+            "params": [
+              [
+                "$sig"
+              ],
+              {
+                "searchTransactionHistory": true
+              }
+            ],
+            "reply": {
+              "result": {
+                "context": {
+                  "slot": 120
+                },
+                "value": [
+                  {
+                    "slot": 110,
+                    "err": null,
+                    "confirmationStatus": "finalized"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "unexpected acknowledgment",
+    "count": 2,
+    "primary": false,
+    "steps": [
+      {
+        "method": "sendTransaction",
+        "params": [
+          "$legacy",
+          {
+            "encoding": "base64",
+            "skipPreflight": false
+          }
+        ],
+        "answer": {
+          "result": "$sig"
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "sendTransaction",
+            "params": [
+              "$legacy",
+              {
+                "encoding": "base64",
+                "skipPreflight": false
+              }
+            ],
+            "reply": {
+              "result": "$v1sig"
+            }
+          },
+          {
+            "index": 1,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 1,
+            "method": "getSignatureStatuses",
+            "params": [
+              [
+                "$sig"
+              ],
+              {
+                "searchTransactionHistory": true
+              }
+            ],
+            "reply": {
+              "result": {
+                "context": {
+                  "slot": 120
+                },
+                "value": [
+                  {
+                    "slot": 110,
+                    "err": null,
+                    "confirmationStatus": "finalized"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "reconciliation inconclusive",
+    "count": 2,
+    "primary": false,
+    "steps": [
+      {
+        "method": "sendTransaction",
+        "params": [
+          "$legacy",
+          {
+            "encoding": "base64",
+            "skipPreflight": false
+          }
+        ],
+        "answer": {
+          "kind": "submission_unknown",
+          "retry": null,
+          "signature": "$sig"
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "sendTransaction",
+            "params": [
+              "$legacy",
+              {
+                "encoding": "base64",
+                "skipPreflight": false
+              }
+            ],
+            "reply": {
+              "drop": true
+            }
+          },
+          {
+            "index": 1,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 1,
+            "method": "getSignatureStatuses",
+            "params": [
+              [
+                "$sig"
+              ],
+              {
+                "searchTransactionHistory": true
+              }
+            ],
+            "reply": {
+              "error": {
+                "code": -32005,
+                "message": "synthetic diagnostic"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "only one provider lost acknowledgment",
+    "count": 1,
+    "primary": false,
+    "steps": [
+      {
+        "method": "sendTransaction",
+        "params": [
+          "$legacy",
+          {
+            "encoding": "base64",
+            "skipPreflight": false
+          }
+        ],
+        "answer": {
+          "kind": "submission_unknown",
+          "retry": null,
+          "signature": "$sig"
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "sendTransaction",
+            "params": [
+              "$legacy",
+              {
+                "encoding": "base64",
+                "skipPreflight": false
+              }
+            ],
+            "reply": {
+              "drop": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "permanent rejection stops dispatch",
+    "count": 2,
+    "primary": false,
+    "steps": [
+      {
+        "method": "sendTransaction",
+        "params": [
+          "$legacy",
+          {
+            "encoding": "base64",
+            "skipPreflight": false
+          }
+        ],
+        "answer": {
+          "kind": "rpc",
+          "retry": null
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "sendTransaction",
+            "params": [
+              "$legacy",
+              {
+                "encoding": "base64",
+                "skipPreflight": false
+              }
+            ],
+            "reply": {
+              "error": {
+                "code": -32602,
+                "message": "synthetic diagnostic"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "transient RPC failure",
+    "count": 2,
+    "primary": false,
+    "steps": [
+      {
+        "method": "getSlot",
+        "params": [
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": 204
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "getSlot",
+            "params": [
+              {
+                "commitment": "finalized"
+              }
+            ],
+            "reply": {
+              "error": {
+                "code": -32005,
+                "message": "synthetic diagnostic"
+              }
+            }
+          },
+          {
+            "index": 1,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 1,
+            "method": "getSlot",
+            "params": [
+              {
+                "commitment": "finalized"
+              }
+            ],
+            "reply": {
+              "result": 204
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "node behind",
+    "count": 2,
+    "primary": false,
+    "steps": [
+      {
+        "method": "getSlot",
+        "params": [
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": 136
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "getSlot",
+            "params": [
+              {
+                "commitment": "finalized"
+              }
+            ],
+            "reply": {
+              "error": {
+                "code": -32000,
+                "message": "NODE IS BEHIND"
+              }
+            }
+          },
+          {
+            "index": 1,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 1,
+            "method": "getSlot",
+            "params": [
+              {
+                "commitment": "finalized"
+              }
+            ],
+            "reply": {
+              "result": 136
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "blockhash stale",
+    "count": 2,
+    "primary": false,
+    "steps": [
+      {
+        "method": "sendTransaction",
+        "params": [
+          "$legacy",
+          {
+            "encoding": "base64",
+            "skipPreflight": false
+          }
+        ],
+        "answer": {
+          "result": "$sig"
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "sendTransaction",
+            "params": [
+              "$legacy",
+              {
+                "encoding": "base64",
+                "skipPreflight": false
+              }
+            ],
+            "reply": {
+              "error": {
+                "code": -32002,
+                "message": "Blockhash not found"
+              }
+            }
+          },
+          {
+            "index": 1,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 1,
+            "method": "sendTransaction",
+            "params": [
+              "$legacy",
+              {
+                "encoding": "base64",
+                "skipPreflight": false
+              }
+            ],
+            "reply": {
+              "result": "$sig"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "method restriction",
+    "count": 2,
+    "primary": false,
+    "steps": [
+      {
+        "method": "getBalance",
+        "params": [
+          "$account",
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": {
+            "context": {
+              "slot": 180
+            },
+            "value": 3
+          }
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "getBalance",
+            "params": [
+              "$account",
+              {
+                "commitment": "finalized"
+              }
+            ],
+            "reply": {
+              "error": {
+                "code": -16401,
+                "message": "synthetic diagnostic"
+              }
+            }
+          },
+          {
+            "index": 1,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 1,
+            "method": "getBalance",
+            "params": [
+              "$account",
+              {
+                "commitment": "finalized"
+              }
+            ],
+            "reply": {
+              "result": {
+                "context": {
+                  "slot": 180
+                },
+                "value": 3
+              }
+            }
+          }
+        ]
+      },
+      {
+        "method": "getBalance",
+        "params": [
+          "$account",
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": {
+            "context": {
+              "slot": 180
+            },
+            "value": 3
+          }
+        },
+        "calls": [
+          {
+            "index": 1,
+            "method": "getBalance",
+            "params": [
+              "$account",
+              {
+                "commitment": "finalized",
+                "minContextSlot": 180
+              }
+            ],
+            "reply": {
+              "result": {
+                "context": {
+                  "slot": 180
+                },
+                "value": 3
+              }
+            }
+          }
+        ]
+      },
+      {
+        "method": "getBalance",
+        "params": [
+          "$account",
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": {
+            "context": {
+              "slot": 180
+            },
+            "value": 3
+          }
+        },
+        "calls": [
+          {
+            "index": 1,
+            "method": "getBalance",
+            "params": [
+              "$account",
+              {
+                "commitment": "finalized",
+                "minContextSlot": 180
+              }
+            ],
+            "reply": {
+              "result": {
+                "context": {
+                  "slot": 180
+                },
+                "value": 3
+              }
+            }
+          }
+        ]
+      },
+      {
+        "method": "getSlot",
+        "params": [
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": 200
+        },
+        "calls": [
+          {
+            "index": 1,
+            "method": "getSlot",
+            "params": [
+              {
+                "commitment": "finalized",
+                "minContextSlot": 180
+              }
+            ],
+            "reply": {
+              "result": 200
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "all peers block method",
+    "count": 2,
+    "primary": false,
+    "steps": [
+      {
+        "method": "getSlot",
+        "params": [
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "kind": "rpc",
+          "retry": 1
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "getSlot",
+            "params": [
+              {
+                "commitment": "finalized"
+              }
+            ],
+            "reply": {
+              "error": {
+                "code": -32601,
+                "message": "synthetic diagnostic"
+              }
+            }
+          },
+          {
+            "index": 1,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 1,
+            "method": "getSlot",
+            "params": [
+              {
+                "commitment": "finalized"
+              }
+            ],
+            "reply": {
+              "error": {
+                "code": -32601,
+                "message": "synthetic diagnostic"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "method": "getSlot",
+        "params": [
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "kind": "rpc",
+          "retry": null
+        },
+        "calls": []
+      },
+      {
+        "method": "getBalance",
+        "params": [
+          "$account",
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": {
+            "context": {
+              "slot": 120
+            },
+            "value": 5
+          }
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getBalance",
+            "params": [
+              "$account",
+              {
+                "commitment": "finalized"
+              }
+            ],
+            "reply": {
+              "result": {
+                "context": {
+                  "slot": 120
+                },
+                "value": 5
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Retry-After held",
+    "count": 1,
+    "primary": false,
+    "steps": [
+      {
+        "method": "getSlot",
+        "params": [
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "kind": "http",
+          "retry": 60
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "getSlot",
+            "params": [
+              {
+                "commitment": "finalized"
+              }
+            ],
+            "reply": {
+              "http": 429,
+              "retry": "60"
+            }
+          }
+        ]
+      },
+      {
+        "method": "getSlot",
+        "params": [
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "kind": "cooldown",
+          "retry": 60
+        },
+        "calls": []
+      }
+    ]
+  },
+  {
+    "name": "invalid JSON",
+    "count": 2,
+    "primary": false,
+    "steps": [
+      {
+        "method": "getBalance",
+        "params": [
+          "$account",
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": {
+            "context": {
+              "slot": 186
+            },
+            "value": 32
+          }
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "getBalance",
+            "params": [
+              "$account",
+              {
+                "commitment": "finalized"
+              }
+            ],
+            "reply": {
+              "malformed": true
+            }
+          },
+          {
+            "index": 1,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 1,
+            "method": "getBalance",
+            "params": [
+              "$account",
+              {
+                "commitment": "finalized"
+              }
+            ],
+            "reply": {
+              "result": {
+                "context": {
+                  "slot": 186
+                },
+                "value": 32
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "mismatched id",
+    "count": 2,
+    "primary": false,
+    "steps": [
+      {
+        "method": "getBalance",
+        "params": [
+          "$account",
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": {
+            "context": {
+              "slot": 186
+            },
+            "value": 32
+          }
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "getBalance",
+            "params": [
+              "$account",
+              {
+                "commitment": "finalized"
+              }
+            ],
+            "reply": {
+              "wrongId": true
+            }
+          },
+          {
+            "index": 1,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 1,
+            "method": "getBalance",
+            "params": [
+              "$account",
+              {
+                "commitment": "finalized"
+              }
+            ],
+            "reply": {
+              "result": {
+                "context": {
+                  "slot": 186
+                },
+                "value": 32
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "base58 signed legacy",
+    "count": 1,
+    "primary": false,
+    "steps": [
+      {
+        "method": "sendTransaction",
+        "params": [
+          "$b58"
+        ],
+        "answer": {
+          "result": "$sig"
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "sendTransaction",
+            "params": [
+              "$b58"
+            ],
+            "reply": {
+              "result": "$sig"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "V1 capability failover",
+    "count": 2,
+    "primary": false,
+    "steps": [
+      {
+        "method": "sendTransaction",
+        "params": [
+          "$v1",
+          {
+            "encoding": "base64",
+            "skipPreflight": false
+          }
+        ],
+        "answer": {
+          "result": "$v1sig"
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "sendTransaction",
+            "params": [
+              "$v1",
+              {
+                "encoding": "base64",
+                "skipPreflight": false
+              }
+            ],
+            "reply": {
+              "error": {
+                "code": -32015,
+                "message": "synthetic diagnostic"
+              }
+            }
+          },
+          {
+            "index": 1,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 1,
+            "method": "sendTransaction",
+            "params": [
+              "$v1",
+              {
+                "encoding": "base64",
+                "skipPreflight": false
+              }
+            ],
+            "reply": {
+              "result": "$v1sig"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "V1 HTTP size fallback",
+    "count": 2,
+    "primary": false,
+    "steps": [
+      {
+        "method": "sendTransaction",
+        "params": [
+          "$v1",
+          {
+            "encoding": "base64",
+            "skipPreflight": false
+          }
+        ],
+        "answer": {
+          "result": "$v1sig"
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "sendTransaction",
+            "params": [
+              "$v1",
+              {
+                "encoding": "base64",
+                "skipPreflight": false
+              }
+            ],
+            "reply": {
+              "http": 413
+            }
+          },
+          {
+            "index": 1,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 1,
+            "method": "sendTransaction",
+            "params": [
+              "$v1",
+              {
+                "encoding": "base64",
+                "skipPreflight": false
+              }
+            ],
+            "reply": {
+              "result": "$v1sig"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "V1 unavailable on all peers",
+    "count": 2,
+    "primary": false,
+    "steps": [
+      {
+        "method": "simulateTransaction",
+        "params": [
+          "$v1",
+          {
+            "encoding": "base64",
+            "sigVerify": false
+          }
+        ],
+        "answer": {
+          "kind": "unsupported",
+          "retry": null
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "simulateTransaction",
+            "params": [
+              "$v1",
+              {
+                "encoding": "base64",
+                "sigVerify": false
+              }
+            ],
+            "reply": {
+              "error": {
+                "code": -32015,
+                "message": "synthetic diagnostic"
+              }
+            }
+          },
+          {
+            "index": 1,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 1,
+            "method": "simulateTransaction",
+            "params": [
+              "$v1",
+              {
+                "encoding": "base64",
+                "sigVerify": false
+              }
+            ],
+            "reply": {
+              "error": {
+                "code": -32015,
+                "message": "synthetic diagnostic"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "temporary outage mixed with unavailable V1",
+    "count": 2,
+    "primary": false,
+    "steps": [
+      {
+        "method": "simulateTransaction",
+        "params": [
+          "$v1",
+          {
+            "encoding": "base64",
+            "sigVerify": false
+          }
+        ],
+        "answer": {
+          "kind": "network",
+          "retry": 1
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "simulateTransaction",
+            "params": [
+              "$v1",
+              {
+                "encoding": "base64",
+                "sigVerify": false
+              }
+            ],
+            "reply": {
+              "http": 503
+            }
+          },
+          {
+            "index": 1,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 1,
+            "method": "simulateTransaction",
+            "params": [
+              "$v1",
+              {
+                "encoding": "base64",
+                "sigVerify": false
+              }
+            ],
+            "reply": {
+              "error": {
+                "code": -32015,
+                "message": "synthetic diagnostic"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "V1 simulation reports unsupported",
+    "count": 2,
+    "primary": false,
+    "steps": [
+      {
+        "method": "simulateTransaction",
+        "params": [
+          "$v1",
+          {
+            "encoding": "base64",
+            "sigVerify": false
+          }
+        ],
+        "answer": {
+          "kind": "unsupported",
+          "retry": null
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "simulateTransaction",
+            "params": [
+              "$v1",
+              {
+                "encoding": "base64",
+                "sigVerify": false
+              }
+            ],
+            "reply": {
+              "result": {
+                "context": {
+                  "slot": 157
+                },
+                "value": {
+                  "err": "UnsupportedVersion"
+                }
+              }
+            }
+          },
+          {
+            "index": 1,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 1,
+            "method": "simulateTransaction",
+            "params": [
+              "$v1",
+              {
+                "encoding": "base64",
+                "sigVerify": false
+              }
+            ],
+            "reply": {
+              "result": {
+                "context": {
+                  "slot": 157
+                },
+                "value": {
+                  "err": "UnsupportedVersion"
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "V1 unsupported text",
+    "count": 2,
+    "primary": false,
+    "steps": [
+      {
+        "method": "simulateTransaction",
+        "params": [
+          "$v1",
+          {
+            "encoding": "base64",
+            "sigVerify": false
+          }
+        ],
+        "answer": {
+          "kind": "unsupported",
+          "retry": null
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "simulateTransaction",
+            "params": [
+              "$v1",
+              {
+                "encoding": "base64",
+                "sigVerify": false
+              }
+            ],
+            "reply": {
+              "error": {
+                "code": -32602,
+                "message": "Transaction version (1) not supported"
+              }
+            }
+          },
+          {
+            "index": 1,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 1,
+            "method": "simulateTransaction",
+            "params": [
+              "$v1",
+              {
+                "encoding": "base64",
+                "sigVerify": false
+              }
+            ],
+            "reply": {
+              "error": {
+                "code": -32602,
+                "message": "Transaction version (1) not supported"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "read then verified write",
+    "count": 1,
+    "primary": false,
+    "steps": [
+      {
+        "method": "getBalance",
+        "params": [
+          "$account",
+          {
+            "commitment": "finalized"
+          }
+        ],
+        "answer": {
+          "result": {
+            "context": {
+              "slot": 200
+            },
+            "value": 44
+          }
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "getBalance",
+            "params": [
+              "$account",
+              {
+                "commitment": "finalized"
+              }
+            ],
+            "reply": {
+              "result": {
+                "context": {
+                  "slot": 200
+                },
+                "value": 44
+              }
+            }
+          }
+        ]
+      },
+      {
+        "method": "sendTransaction",
+        "params": [
+          "$legacy",
+          {
+            "encoding": "base64",
+            "skipPreflight": false
+          }
+        ],
+        "answer": {
+          "result": "$sig"
+        },
+        "calls": [
+          {
+            "index": 0,
+            "method": "getGenesisHash",
+            "params": [],
+            "reply": {
+              "result": "$genesis"
+            }
+          },
+          {
+            "index": 0,
+            "method": "sendTransaction",
+            "params": [
+              "$legacy",
+              {
+                "encoding": "base64",
+                "skipPreflight": false,
+                "minContextSlot": 200
+              }
+            ],
+            "reply": {
+              "result": "$sig"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "malformed signed transaction",
+    "count": 2,
+    "primary": false,
+    "steps": [
+      {
+        "method": "sendTransaction",
+        "params": [
+          "AA==",
+          {
+            "encoding": "base64"
+          }
+        ],
+        "answer": {
+          "kind": "response",
+          "retry": null
+        },
+        "calls": []
+      }
+    ]
+  }
+]
