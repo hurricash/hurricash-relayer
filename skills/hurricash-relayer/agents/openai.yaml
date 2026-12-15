@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hurricash Relayer"
+  short_description: "Set up and verify a Hurricash relayer"
+  default_prompt: "Use $hurricash-relayer to check eligibility and set up my Hurricash relayer."

@@ -2,6 +2,12 @@
 
 The Rust worker accepts a public withdrawal proof and payout terms. The user creates the proof locally and keeps the withdrawal note private. A Classic Mainnet worker signs an availability challenge on request. It includes the registry heartbeat and withdrawal in one Solana transaction.
 
+## Set up with an agent
+
+Copy the [operator prompt](https://hurri.cash/docs/relayers#set-up-with-an-agent) or share [AGENT.md](https://hurri.cash/downloads/hurricash-relayer-1.0.0-AGENT.md). The [skill](skills/hurricash-relayer/SKILL.md) checks the registry before touching a server. For eligible operators it stages a worker on a fresh Debian or Ubuntu host, prepares the wallet handoff and verifies a signed quote. The owner approves funding and registration in their wallet.
+
+To check the installer without starting a worker, run `node --test tests/onboarding.test.mjs` and `shellcheck skills/hurricash-relayer/scripts/host.sh`. Build the public downloads with `python3 scripts/package-agent.py dist`. Use a new version and review the CLI digest, worker commit, release pin and script hashes whenever the programs or package change.
+
 ## Build and test
 
 Use a Unix host with stable Rust, Cargo and a C compiler. The workspace builds SQLite from source. The service requires Solana Mainnet and checks its configuration against the bundled deployment pins. Older wire formats remain in offline regression tests.
